@@ -52,8 +52,8 @@ nav.steps b{color:var(--acc)}
   <p class="savestat" id="savestat" role="status" aria-live="polite">쓰는 대로 자동 저장돼요</p>
 </header>
 <div class="who">
-  <label>이름 <input id="who_name" data-k="who_name" type="text" placeholder="내 이름"></label>
-  <label>모둠 <input id="who_team" data-k="who_team" type="text" placeholder="예: 3모둠"></label>
+  <label>모둠명 <input id="who_team" data-k="who_team" type="text" placeholder="예: 3모둠"></label>
+  <label>모둠원 <input id="who_members" data-k="who_members" type="text" placeholder="예: 김하나, 이둘, 박셋"></label>
 </div>
 <nav class="steps" aria-label="활동 순서"><ol id="nav"></ol></nav>
 
@@ -217,7 +217,7 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-colo
 <div class="foot">
   <button id="copyall">기획서 전체 복사</button><span class="copied" id="copiedall" hidden>복사했어요</span>
   <button class="ghost" id="reset">처음부터 다시 쓰기</button>
-  <button id="pdfbtn" hidden>PDF로 내려받기 (AI 프롬프트 빼고)</button>
+  <button id="pdfbtn" hidden>PDF로 내려받기</button>
 </div>
 <p class="note" id="resetmsg" hidden></p>
 <p class="note" id="pdfmsg" hidden></p>
@@ -351,15 +351,16 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-colo
   document.getElementById("copyall").addEventListener("click",function(){
     var L=[];
     L.push("브랜드 전략 기획서");
-    L.push("이름: "+val("who_name")+" / 모둠: "+val("who_team"));
+    L.push("모둠명: "+val("who_team")+" / 모둠원: "+val("who_members"));
     L.push("\n[1 이름] 개발 목적: "+val("purpose")+"\n타겟: "+val("target")+"\n후보: "+val("cands").replace(/\n/g,", ")+"\n최종 이름: "+val("name")+"\n고른 까닭: "+val("why"));
     L.push("\n[2 아이덴티티] "+val("identity")+"\n이미지: "+val("image")+"\n슬로건: "+val("slogan"));
     L.push("\n[3 컬러] 대표 "+colorWord(1)+" / 보조 "+colorWord(2)+" / 포인트 "+colorWord(3)+"\n까닭: "+val("cwhy"));
     L.push("\n[4 글씨체] 느낌: "+val("fontfeel")+"\n후보: "+val("fontcands")+"\n고른 글씨체: "+val("font"));
-    L.push("\n[5 로고] 로고 AI 프롬프트: "+document.getElementById("p5").textContent);
-    L.push("\n[6 캐릭터] 캐릭터 AI 프롬프트: "+document.getElementById("p6").textContent);
-    L.push("\n[7 포스터] 메인 카피: "+val("postermsg")+"\n포스터 AI 프롬프트: "+document.getElementById("p7").textContent);
-    for(var i=1;i<=4;i++){ L.push("\n[8 Frame "+i+"] 자막: "+val("f"+i+"t")+"\n[이미지]\n"+document.getElementById("pi"+i).textContent+"\n[동영상]\n"+document.getElementById("pf"+i).textContent); }
+    L.push("\n[6 캐릭터] 성격: "+val("charpers")+"\n모양: "+val("charshape")+"\n하는 일: "+val("charact"));
+    var pk=[1,2,3,4,5].filter(function(n){ return data["pk"+n]; }).length;
+    L.push("\n[7 포스터] 메인 카피: "+val("postermsg")+"\n포스터에 담은 것: "+pk+"/5");
+    L.push("\n[8 영상 스토리보드] 캐릭터: "+val("sbchar")+"\n장소: "+val("sbplace")+"\n톤앤매너: "+val("sbtone"));
+    for(var i=1;i<=4;i++){ L.push("\nFrame "+i+"\n내용: "+val("f"+i+"c")+"\n구도: "+val("f"+i+"s")+"\n자막: "+val("f"+i+"t")+"\n움직임: "+val("f"+i+"m")); }
     copyText(L.join("\n"),document.getElementById("copyall"));
   });
 
@@ -399,7 +400,7 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-colo
       function block(){ var b=mk("padding:0 0 12px;background:#fff"); root.appendChild(b); blocks.push(b); return b; }
       var h=block(); h.appendChild(mk("font-size:13px;font-weight:700;color:#5B35D5","마케팅 해커톤 2회차"));
       h.appendChild(mk("font-size:30px;font-weight:700;margin:2px 0 6px","브랜드 전략 기획서"));
-      var who=[ gv("who_name"), gv("who_team") ].filter(Boolean).join("  ·  ");
+      var who=[ gv("who_team"), gv("who_members") ].filter(Boolean).join("  ·  ");
       if(who) h.appendChild(mk("font-size:16px;color:#6B6590",who));
       [].forEach.call(document.querySelectorAll("section.act"),function(sec){
         var t=sec.querySelector("h2"), n=t.querySelector(".n");
@@ -457,7 +458,7 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-colo
           return chain.then(function(){ return pdf.output("blob"); });
         })
         .then(function(blob){
-          var nm=(gv("who_name")||"내");
+          var nm=(gv("who_team")||"모둠");
           return dl.save({filename:"브랜드 전략 기획서 "+nm+".pdf",data:blob});
         })
         .then(function(){ say("PDF를 저장했어요."); })
