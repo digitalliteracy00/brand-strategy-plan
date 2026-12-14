@@ -100,6 +100,13 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px 
 select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 .how2{margin:0 0 16px;padding-left:24px;color:var(--ink)}
 .how2 li{margin-bottom:4px}
+section.act{display:none}section.act.cur{display:block}
+.pager{margin-top:20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.pager .pg{font-weight:700;color:var(--sub)}
+.pager button{min-width:110px}
+nav.steps a.cur{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.steps a.cur b{color:#fff}
+.foot[hidden]{display:none}
 .foot{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .note{color:var(--sub);font-size:16px}
 </style>
@@ -214,7 +221,9 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-colo
   </div>
 </section>
 
-<div class="foot">
+<div class="pager"><button id="prevbtn" type="button">이전</button><span class="pg" id="pgtxt" role="status" aria-live="polite"></span><button id="nextbtn" type="button">다음</button></div>
+
+<div class="foot" id="foot" hidden>
   <button id="copyall">기획서 전체 복사</button><span class="copied" id="copiedall" hidden>복사했어요</span>
   <button class="ghost" id="reset">처음부터 다시 쓰기</button>
   <button id="pdfbtn" hidden>PDF로 내려받기</button>
@@ -265,12 +274,30 @@ select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-colo
     li.innerHTML='<a href="#a'+(i+1)+'" data-n="'+(i+1)+'"><b>'+(i+1)+'</b>'+t+'</a>';
     nav.appendChild(li);
   });
+  var secs=[].slice.call(document.querySelectorAll("section.act"));
+  var cur=1;
+  function show(n,scroll){
+    n=Math.max(1,Math.min(secs.length,n)); cur=n;
+    secs.forEach(function(sc,i){ sc.classList.toggle("cur",i===n-1); });
+    [].forEach.call(nav.querySelectorAll("a"),function(a){
+      var on=a.getAttribute("data-n")==String(n);
+      a.classList.toggle("cur",on);
+      if(on) a.setAttribute("aria-current","step"); else a.removeAttribute("aria-current");
+    });
+    document.getElementById("pgtxt").textContent=n+" / "+secs.length;
+    document.getElementById("prevbtn").disabled=(n===1);
+    var nb=document.getElementById("nextbtn"); nb.disabled=(n===secs.length);
+    document.getElementById("foot").hidden=(n!==secs.length);
+    if(scroll!==false){ var t=document.querySelector("nav.steps"); window.scrollTo({top:0,behavior:"smooth"}); }
+  }
   nav.addEventListener("click",function(e){
     var a=e.target.closest("a"); if(!a) return;
     e.preventDefault();
-    var s=document.getElementById("a"+a.getAttribute("data-n"));
-    if(s) s.scrollIntoView({behavior:"smooth",block:"start"});
+    show(parseInt(a.getAttribute("data-n"),10));
   });
+  document.getElementById("prevbtn").addEventListener("click",function(){ show(cur-1); });
+  document.getElementById("nextbtn").addEventListener("click",function(){ show(cur+1); });
+  show(1,false);
 
   function colorWord(i){
     var n=val("c"+i+"n"), h=val("c"+i,["","#5B35D5","#FFC93C","#2BB673"][i]);
