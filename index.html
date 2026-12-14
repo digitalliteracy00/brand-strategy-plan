@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>브랜드 전략 기획서</title>
+<meta name="claude:search" content="초등 마케팅 해커톤 2회차 학생용 기획서 웹페이지. 브랜드 이름, 아이덴티티, 컬러, 글씨체를 쓰면 로고·캐릭터·포스터용 AI 프롬프트이 자동으로 만들어지고, 마지막에 15초 홍보 영상 스토리보드를 짠다. 브랜드 워크시트, 학생 활동지, 입력 폼 형태.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* 기획서: 한 줄 안내 + 입력칸이 이어지는 세로 흐름. 보라 포인트, 둥근 글씨체 */
+:root{
+  --bg:#F6F3FF; --card:#FFFFFF; --ink:#231B4D; --sub:#6B6590; --line:#DCD4F5;
+  --acc:#5B35D5; --acc-ink:#FFFFFF; --soft:#EDE7FF; --ok:#1F8A5B;
+  --font:"HancomMalangMalang","Hancom MalangMalang","한컴 말랑말랑","한컴 말랑","Jua","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17132E; --card:#221C42; --ink:#F1EEFF; --sub:#B3AAD9; --line:#3A3166;
+  --acc:#9B80FF; --acc-ink:#17132E; --soft:#2E2658; --ok:#5BD6A0; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#17132E; --card:#221C42; --ink:#F1EEFF; --sub:#B3AAD9; --line:#3A3166;
+  --acc:#9B80FF; --acc-ink:#17132E; --soft:#2E2658; --ok:#5BD6A0; color-scheme:dark;}
+.savestat{margin:6px 0 0;font-size:15px;color:var(--ok)}
+.savestat.bad{color:#E5484D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:19px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:28px 20px 8px;max-width:860px;margin:0 auto}
+.top .eyebrow{margin:0;color:var(--acc);font-size:18px}
+.top h1{margin:4px 0 6px;font-size:38px;line-height:1.2;text-wrap:balance}
+.top p{margin:0;color:var(--sub)}
+.who{max-width:860px;margin:12px auto 0;padding:0 20px;display:flex;gap:12px;flex-wrap:wrap}
+.who label{flex:1 1 200px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:16px}
+nav.steps ol{list-style:none;margin:0 auto;padding:10px 20px;max-width:860px;display:flex;gap:8px;overflow-x:auto}
+nav.steps a{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 12px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;background:var(--card)}
+nav.steps a:hover,nav.steps a:focus-visible{border-color:var(--acc);outline:none}
+nav.steps a.done{border-color:var(--ok)}
+nav.steps a.done::after{content:"완료";color:var(--ok);font-size:14px}
+nav.steps b{color:var(--acc)}
+</style>
+<header class="top">
+  <p class="eyebrow">마케팅 해커톤 2회차</p>
+  <h1>브랜드 전략 기획서</h1>
+  <p>1번부터 차례로 써요. 앞에서 쓴 내용이 뒤의 AI 프롬프트에 저절로 들어가요.</p>
+  <p class="savestat" id="savestat" role="status" aria-live="polite">쓰는 대로 자동 저장돼요</p>
+</header>
+<div class="who">
+  <label>이름 <input id="who_name" data-k="who_name" type="text" placeholder="내 이름"></label>
+  <label>모둠 <input id="who_team" data-k="who_team" type="text" placeholder="예: 3모둠"></label>
+</div>
+<nav class="steps" aria-label="활동 순서"><ol id="nav"></ol></nav>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:8px 20px 80px}
+section.act{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 22px 8px;margin-top:20px;scroll-margin-top:70px}
+section.act h2{margin:0 0 2px;font-size:28px;display:flex;gap:10px;align-items:baseline}
+section.act h2 .n{color:var(--acc)}
+section.act .how{margin:0 0 14px;color:var(--sub)}
+.f{display:block;margin:0 0 16px}
+.f>span{display:block;font-weight:700;color:var(--acc);margin-bottom:4px}
+.f small{display:block;color:var(--sub);font-size:16px;margin-bottom:4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input[type=text]:focus,textarea:focus,button:focus-visible,input[type=color]:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:640px){.row2,.row3{grid-template-columns:1fr}}
+.ex{color:var(--sub);font-size:16px;margin:-8px 0 16px}
+.ex b{color:var(--ink)}
+.colorbox{border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.colorbox .top2{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.colorbox input[type=color]{width:56px;height:56px;border:none;background:none;padding:0;cursor:pointer}
+.colorbox .role{font-weight:700;color:var(--acc)}
+.colorbox .hex{color:var(--sub);font-size:16px}
+.swatches{display:flex;height:40px;border-radius:12px;overflow:hidden;border:2px solid var(--line);margin:0 0 16px}
+.swatches div{flex:1}
+.prompt{background:var(--soft);border:2px dashed var(--acc);border-radius:14px;padding:14px;margin:4px 0 18px}
+.prompt h3{margin:0 0 6px;font-size:20px;color:var(--acc)}
+.prompt p.t{margin:0 0 10px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.prompt .miss{color:var(--sub);font-size:16px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid var(--acc);padding:8px 18px;background:var(--acc);color:var(--acc-ink)}
+button.ghost{background:transparent;color:var(--acc)}
+button:hover{filter:brightness(1.08)}
+.copied{color:var(--ok);margin-left:10px;font-size:16px}
+.checks{display:grid;gap:8px;margin:0 0 16px}
+.checks label{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.checks input{width:24px;height:24px;accent-color:var(--acc)}
+.scenes{display:grid;gap:14px;margin:0 0 16px}
+.scene{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.scene h3{margin:0 0 8px;font-size:20px}
+.scene h3 span{color:var(--acc)}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+select:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.how2{margin:0 0 16px;padding-left:24px;color:var(--ink)}
+.how2 li{margin-bottom:4px}
+.foot{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--sub);font-size:16px}
+</style>
+<main>
+
+<section class="act" id="a1" data-step="1">
+  <h2><span class="n">1</span>브랜드 이름 다시 생각하기</h2>
+  <p class="how">이름에 개발 목적과 타겟을 담아요.</p>
+  <label class="f"><span>개발 목적</span><small>이 앱을 왜 만들었나요?</small><textarea data-k="purpose" data-need="1" placeholder="예: 급식 줄이 얼마나 긴지 미리 알려 주려고"></textarea></label>
+  <label class="f"><span>타겟</span><small>누구를 위한 앱인가요?</small><input type="text" data-k="target" data-need="1" placeholder="예: 점심시간에 급식실로 가는 우리 학교 친구들"></label>
+  <label class="f"><span>이름 후보</span><small>개발 목적과 타겟이 잘 담긴 이름을 3개 이상 적어요.</small><textarea data-k="cands" placeholder="후보 1&#10;후보 2&#10;후보 3"></textarea></label>
+  <label class="f"><span>최종 브랜드 이름</span><input type="text" data-k="name" data-need="1" placeholder="가장 잘 담긴 이름 하나"></label>
+  <label class="f"><span>이 이름을 고른 까닭</span><input type="text" data-k="why" placeholder="개발 목적과 타겟이 어떻게 담겼나요?"></label>
+</section>
+
+<section class="act" id="a2" data-step="2">
+  <h2><span class="n">2</span>브랜드 아이덴티티 정리하기</h2>
+  <p class="how">우리 브랜드가 어떤 브랜드인지 정리해요.</p>
+  <label class="f"><span>아이덴티티 (한 문장)</span><small>우리 브랜드는 ______ 브랜드예요.</small><input type="text" data-k="identity" data-need="1" placeholder="예: 급식 줄을 신호등처럼 알려 주는 친절한 브랜드"></label>
+  <label class="f"><span>이미지 (느낌)</span><small>사람들이 어떤 느낌을 받으면 좋을까요? 낱말 2~3개.</small><input type="text" data-k="image" data-need="1" placeholder="예: 친절한, 빠른, 믿음직한"></label>
+  <label class="f"><span>슬로건 (한 줄 소개)</span><small>우리 브랜드를 한 줄로 소개하는 말이에요. 로고와 포스터에 써요.</small><input type="text" data-k="slogan" data-need="1" placeholder="예: 급식실 앞 혼란의 시대는 끝났다"></label>
+</section>
+
+<section class="act" id="a3" data-step="3">
+  <h2><span class="n">3</span>컬러 정하기</h2>
+  <p class="how">아이덴티티와 이미지에 어울리는 색 3가지를 골라요.</p>
+  <div class="row3">
+    <div class="colorbox"><div class="top2"><input type="color" id="c1" data-k="c1" value="#5B35D5" aria-label="대표 색"><div><div class="role">대표 색</div><div class="hex" id="h1">#5B35D5</div></div></div><input type="text" data-k="c1n" data-need="1" placeholder="색 이름 (예: 보라)"></div>
+    <div class="colorbox"><div class="top2"><input type="color" id="c2" data-k="c2" value="#FFC93C" aria-label="보조 색"><div><div class="role">보조 색</div><div class="hex" id="h2">#FFC93C</div></div></div><input type="text" data-k="c2n" placeholder="색 이름 (예: 노랑)"></div>
+    <div class="colorbox"><div class="top2"><input type="color" id="c3" data-k="c3" value="#2BB673" aria-label="포인트 색"><div><div class="role">포인트 색</div><div class="hex" id="h3">#2BB673</div></div></div><input type="text" data-k="c3n" placeholder="색 이름 (예: 초록)"></div>
+  </div>
+  <div class="swatches" id="sw" aria-hidden="true" style="margin-top:14px"><div></div><div></div><div></div></div>
+  <label class="f"><span>이 색을 고른 까닭</span><input type="text" data-k="cwhy" placeholder="아이덴티티와 어떻게 이어지나요?"></label>
+</section>
+
+<section class="act" id="a4" data-step="4">
+  <h2><span class="n">4</span>글씨체 정하기</h2>
+  <p class="how">아이덴티티와 이미지에 어울리는 글씨체 느낌을 정해요.</p>
+  <label class="f"><span>글씨체 느낌</span><small>둥글둥글, 반듯반듯, 손글씨 같은, 튼튼한 처럼 써 봐요.</small><input type="text" data-k="fontfeel" data-need="1" placeholder="예: 둥글고 귀여운"></label>
+  <label class="f"><span>글씨체 후보</span><small>캔바에서 찾아 본 글씨체 이름을 적어요.</small><input type="text" data-k="fontcands" placeholder="예: 후보 1, 후보 2"></label>
+  <label class="f"><span>고른 글씨체</span><input type="text" data-k="font" placeholder="가장 잘 어울리는 글씨체 하나"></label>
+</section>
+
+<section class="act" id="a5" data-step="5">
+  <h2><span class="n">5</span>로고 이미지 만들기</h2>
+  <p class="how">아래 AI 프롬프트를 복사해서 AI 입력창에 붙여 넣어요. 여러 번 만들어 후보를 모아요.</p>
+  <div class="swatches" id="sw5" aria-hidden="true"><div></div><div></div><div></div></div>
+  <div class="prompt"><h3>로고 AI 프롬프트</h3><p class="miss" id="m5"></p><p class="t" id="p5"></p><button data-copy="p5">복사</button><span class="copied" hidden>복사했어요</span></div>
+</section>
+
+<section class="act" id="a6" data-step="6">
+  <h2><span class="n">6</span>캐릭터 만들기</h2>
+  <p class="how">성격과 모양을 정하고 AI에게 부탁해요.</p>
+  <label class="f"><span>성격</span><small>우리 브랜드는 어떤 친구일까요? 키워드 3개.</small><input type="text" data-k="charpers" data-need="1" placeholder="예: 친절한, 빠른, 믿음직한"></label>
+  <label class="f"><span>모양</span><small>어떤 모습인가요? 정한 컬러를 살려요.</small><input type="text" data-k="charshape" data-need="1" placeholder="예: 동글동글한 신호등 친구, 눈이 크고 웃고 있어요"></label>
+  <label class="f"><span>하는 일</span><small>그림 속에서 무엇을 하고 있나요?</small><input type="text" data-k="charact" placeholder="예: 급식실 앞에서 친구들에게 손짓해요"></label>
+  <div class="prompt"><h3>캐릭터 AI 프롬프트</h3><p class="miss" id="m6"></p><p class="t" id="p6"></p><button data-copy="p6">복사</button><span class="copied" hidden>복사했어요</span></div>
+</section>
+
+<section class="act" id="a7" data-step="7">
+  <h2><span class="n">7</span>홍보 포스터 만들기</h2>
+  <label class="f"><span>메인 카피</span><input type="text" data-k="postermsg" data-need="1" placeholder="포스터에 크게 넣을 한두 줄"></label>
+  <p class="f" style="margin-bottom:6px"><span style="display:block;font-weight:700;color:var(--acc)">포스터에 담았나요?</span></p>
+  <div class="checks" id="posterchecks">
+    <label><input type="checkbox" data-k="pk1">브랜드 이름과 한 줄 소개를 넣었어요</label>
+    <label><input type="checkbox" data-k="pk2">정한 컬러를 썼어요</label>
+    <label><input type="checkbox" data-k="pk3">정한 글씨체를 썼어요</label>
+    <label><input type="checkbox" data-k="pk4">로고를 눈에 띄는 곳에 넣었어요</label>
+    <label><input type="checkbox" data-k="pk5">캐릭터를 넣었어요</label>
+  </div>
+  <div class="prompt"><h3>포스터 AI 프롬프트</h3><p class="miss" id="m7"></p><p class="t" id="p7"></p><button data-copy="p7">복사</button><span class="copied" hidden>복사했어요</span></div>
+
+</section>
+
+<section class="act" id="a8" data-step="8">
+  <h2><span class="n">8</span>홍보 영상 스토리보드</h2>
+  <p class="how">먼저 캐릭터와 로고 파일을 캔바에 업로드해요. Frame마다 먼저 이미지를 만들고, 그 이미지로 4초 동영상을 하나씩 만들어요. 주요 설정을 쓰고 Frame마다 내용, 구도, 움직임을 쓰면 이미지 프롬프트와 동영상 프롬프트가 나와요. 소리는 만들 수 없어요.</p>
+  <h3 style="margin:0 0 6px;font-size:22px">주요 설정</h3>
+  <label class="f"><span>캐릭터</span><small>비워 두면 6번에서 쓴 성격과 모양이 들어가요.</small><input type="text" data-k="sbchar" placeholder="예: 동글동글한 신호등 친구, 큰 눈, 초록 몸"></label>
+  <label class="f"><span>장소</span><input type="text" data-k="sbplace" data-need="1" placeholder="예: 점심시간의 학교 급식실"></label>
+  <label class="f"><span>톤앤매너</span><small>비워 두면 2번에서 쓴 이미지 느낌이 들어가요.</small><input type="text" data-k="sbtone" placeholder="예: 밝고 경쾌한 2D 애니메이션 스타일"></label>
+  <h3 style="margin:8px 0 8px;font-size:22px">장면 구성</h3>
+  <div class="scenes">
+    <div class="scene"><h3><span>Frame 1</span></h3>
+      <label class="f"><span>내용</span><small>이 장면에서 누가 무엇을 하나요?</small><textarea data-k="f1c" data-need="1" placeholder="예: 비 오는 날, 우산이 없는 아이가 문 앞에 서 있다."></textarea></label>
+      <label class="f"><span>구도</span><select data-k="f1s"><option>와이드 샷</option><option>미디엄 샷</option><option>미디엄 와이드 샷</option><option>클로즈업</option><option>트래킹 샷</option><option>서서히 다가가는 줌인</option><option>내려다보는 샷</option></select></label>
+      <label class="f"><span>자막</span><small>이 장면 이미지의 화면 아래쪽에 들어갈 자막이에요.</small><input type="text" data-k="f1t" data-need="1" placeholder="자막"></label>
+      <label class="f"><span>움직임</span><small>만든 이미지가 4초 동안 어떻게 움직이나요? 카메라와 인물의 움직임을 써요.</small><input type="text" data-k="f1m" data-need="1" placeholder="예: 카메라가 천천히 다가가고, 캐릭터가 손을 흔든다"></label>
+      <div class="prompt"><h3>Frame 1 이미지 AI 프롬프트</h3><p class="miss" id="mf1"></p><p class="t" id="pi1"></p><button data-copy="pi1">복사</button><span class="copied" hidden>복사했어요</span></div>
+      <div class="prompt"><h3>Frame 1 동영상 AI 프롬프트</h3><p class="miss" id="mv1"></p><p class="t" id="pf1"></p><button data-copy="pf1">복사</button><span class="copied" hidden>복사했어요</span></div></div>
+    <div class="scene"><h3><span>Frame 2</span></h3>
+      <label class="f"><span>내용</span><small>이 장면에서 누가 무엇을 하나요?</small><textarea data-k="f2c" data-need="1" placeholder="예: 비 오는 날, 우산이 없는 아이가 문 앞에 서 있다."></textarea></label>
+      <label class="f"><span>구도</span><select data-k="f2s"><option>와이드 샷</option><option>미디엄 샷</option><option>미디엄 와이드 샷</option><option>클로즈업</option><option>트래킹 샷</option><option>서서히 다가가는 줌인</option><option>내려다보는 샷</option></select></label>
+      <label class="f"><span>자막</span><small>이 장면 이미지의 화면 아래쪽에 들어갈 자막이에요.</small><input type="text" data-k="f2t" data-need="1" placeholder="자막"></label>
+      <label class="f"><span>움직임</span><small>만든 이미지가 4초 동안 어떻게 움직이나요? 카메라와 인물의 움직임을 써요.</small><input type="text" data-k="f2m" data-need="1" placeholder="예: 카메라가 천천히 다가가고, 캐릭터가 손을 흔든다"></label>
+      <div class="prompt"><h3>Frame 2 이미지 AI 프롬프트</h3><p class="miss" id="mf2"></p><p class="t" id="pi2"></p><button data-copy="pi2">복사</button><span class="copied" hidden>복사했어요</span></div>
+      <div class="prompt"><h3>Frame 2 동영상 AI 프롬프트</h3><p class="miss" id="mv2"></p><p class="t" id="pf2"></p><button data-copy="pf2">복사</button><span class="copied" hidden>복사했어요</span></div></div>
+    <div class="scene"><h3><span>Frame 3</span></h3>
+      <label class="f"><span>내용</span><small>이 장면에서 누가 무엇을 하나요?</small><textarea data-k="f3c" data-need="1" placeholder="예: 비 오는 날, 우산이 없는 아이가 문 앞에 서 있다."></textarea></label>
+      <label class="f"><span>구도</span><select data-k="f3s"><option>와이드 샷</option><option>미디엄 샷</option><option>미디엄 와이드 샷</option><option>클로즈업</option><option>트래킹 샷</option><option>서서히 다가가는 줌인</option><option>내려다보는 샷</option></select></label>
+      <label class="f"><span>자막</span><small>이 장면 이미지의 화면 아래쪽에 들어갈 자막이에요.</small><input type="text" data-k="f3t" data-need="1" placeholder="자막"></label>
+      <label class="f"><span>움직임</span><small>만든 이미지가 4초 동안 어떻게 움직이나요? 카메라와 인물의 움직임을 써요.</small><input type="text" data-k="f3m" data-need="1" placeholder="예: 카메라가 천천히 다가가고, 캐릭터가 손을 흔든다"></label>
+      <div class="prompt"><h3>Frame 3 이미지 AI 프롬프트</h3><p class="miss" id="mf3"></p><p class="t" id="pi3"></p><button data-copy="pi3">복사</button><span class="copied" hidden>복사했어요</span></div>
+      <div class="prompt"><h3>Frame 3 동영상 AI 프롬프트</h3><p class="miss" id="mv3"></p><p class="t" id="pf3"></p><button data-copy="pf3">복사</button><span class="copied" hidden>복사했어요</span></div></div>
+    <div class="scene"><h3><span>Frame 4</span></h3>
+      <label class="f"><span>내용</span><small>이 장면에서 누가 무엇을 하나요?</small><textarea data-k="f4c" data-need="1" placeholder="예: 비 오는 날, 우산이 없는 아이가 문 앞에 서 있다."></textarea></label>
+      <label class="f"><span>구도</span><select data-k="f4s"><option>와이드 샷</option><option>미디엄 샷</option><option>미디엄 와이드 샷</option><option>클로즈업</option><option>트래킹 샷</option><option>서서히 다가가는 줌인</option><option>내려다보는 샷</option></select></label>
+      <label class="f"><span>자막</span><small>이 장면 이미지의 화면 아래쪽에 들어갈 자막이에요.</small><input type="text" data-k="f4t" data-need="1" placeholder="자막"></label>
+      <label class="f"><span>움직임</span><small>만든 이미지가 4초 동안 어떻게 움직이나요? 카메라와 인물의 움직임을 써요.</small><input type="text" data-k="f4m" data-need="1" placeholder="예: 카메라가 천천히 다가가고, 캐릭터가 손을 흔든다"></label>
+      <div class="prompt"><h3>Frame 4 이미지 AI 프롬프트</h3><p class="miss" id="mf4"></p><p class="t" id="pi4"></p><button data-copy="pi4">복사</button><span class="copied" hidden>복사했어요</span></div>
+      <div class="prompt"><h3>Frame 4 동영상 AI 프롬프트</h3><p class="miss" id="mv4"></p><p class="t" id="pf4"></p><button data-copy="pf4">복사</button><span class="copied" hidden>복사했어요</span></div></div>
+  </div>
+</section>
+
+<div class="foot">
+  <button id="copyall">기획서 전체 복사</button><span class="copied" id="copiedall" hidden>복사했어요</span>
+  <button class="ghost" id="reset">처음부터 다시 쓰기</button>
+  <button id="pdfbtn" hidden>PDF로 내려받기 (AI 프롬프트 빼고)</button>
+</div>
+<p class="note" id="resetmsg" hidden></p>
+<p class="note" id="pdfmsg" hidden></p>
+<p class="note" style="margin-top:14px">쓴 내용은 쓰는 대로 이 기기의 브라우저에 자동 저장돼요. 창을 닫았다가 같은 기기, 같은 브라우저에서 다시 열면 이어서 쓸 수 있어요. 다른 기기에서는 보이지 않으니, 끝나면 전체 복사로 따로 모아 두세요.</p>
+</main>
+
+<script>
+(function(){
+  var KEY="brand-worksheet-v1";
+  var data={};
+  try{ data=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ data={}; }
+  var fields=[].slice.call(document.querySelectorAll("[data-k]"));
+  var stat=document.getElementById("savestat"), loaded=Object.keys(data).length>0;
+  function two(n){ return (n<10?"0":"")+n; }
+  function save(){
+    var ok=false;
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); ok=(localStorage.getItem(KEY)!==null); }catch(e){ ok=false; }
+    if(!stat) return;
+    var d=new Date();
+    stat.textContent=ok?("자동 저장됨 · "+two(d.getHours())+":"+two(d.getMinutes())):"이 화면에서는 저장되지 않아요. 전체 복사로 따로 모아 두세요.";
+    stat.className="savestat"+(ok?"":" bad");
+  }
+  if(stat&&loaded){ stat.textContent="이전에 쓴 내용을 불러왔어요"; }
+  window.addEventListener("pagehide",save);
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") save(); });
+  function val(k,d){ var v=(data[k]||"").trim(); return v||d||""; }
+
+  fields.forEach(function(el){
+    var k=el.getAttribute("data-k");
+    if(data[k]!==undefined){
+      if(el.type==="checkbox") el.checked=!!data[k]; else el.value=data[k];
+    }
+    function onEdit(){
+      data[k]=(el.type==="checkbox")?el.checked:el.value;
+      save(); render();
+    }
+    el.addEventListener("input",onEdit);
+    el.addEventListener("change",onEdit);
+  });
+
+  var nav=document.getElementById("nav");
+  var titles=["이름","아이덴티티","컬러","글씨체","로고","캐릭터","포스터","스토리보드"];
+  titles.forEach(function(t,i){
+    var li=document.createElement("li");
+    li.innerHTML='<a href="#a'+(i+1)+'" data-n="'+(i+1)+'"><b>'+(i+1)+'</b>'+t+'</a>';
+    nav.appendChild(li);
+  });
+  nav.addEventListener("click",function(e){
+    var a=e.target.closest("a"); if(!a) return;
+    e.preventDefault();
+    var s=document.getElementById("a"+a.getAttribute("data-n"));
+    if(s) s.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  function colorWord(i){
+    var n=val("c"+i+"n"), h=val("c"+i,["","#5B35D5","#FFC93C","#2BB673"][i]);
+    return (n?n+" ":"")+"("+h+")";
+  }
+  function setText(id,miss,need,text){
+    document.getElementById(id).textContent=text;
+    document.getElementById(miss).textContent=need.length?"앞에서 아직 안 쓴 칸: "+need.join(", "):"";
+  }
+  function missing(list){ return list.filter(function(x){return !val(x[0]);}).map(function(x){return x[1];}); }
+
+
+  function imagePrompt(i,name,ident,sbchar,sbtone){
+    return "이미지 만들어줘\n\n- 캐릭터와 브랜드(로고)는 내가 업로드한 파일 그대로 사용해 줘. 모양과 색은 바꾸지 마.\n- 장소: "+val("sbplace","(장소)")+"\n- 톤앤매너: "+sbtone+"\n\n장면: "+val("f"+i+"c","(내용)")+"\n구도: "+val("f"+i+"s","와이드 샷")+".\n자막: 화면 아래쪽에 자막 \""+val("f"+i+"t","(자막)")+"\"을 넣어 줘.\n\n16:9 가로 그림으로 만들어 줘.";
+  }
+  function videoPrompt(i){
+    return "동영상 만들어줘: 위에서 만든 이미지로 4초 길이의 동영상을 만들어 줘.\n움직임: "+val("f"+i+"m","(움직임)")+"\n장면: "+val("f"+i+"c","(내용)")+"\n구도: "+val("f"+i+"s","와이드 샷");
+  }
+  function render(){
+    ["c1","c2","c3"].forEach(function(id,i){
+      var h=val(id,["#5B35D5","#FFC93C","#2BB673"][i]);
+      document.getElementById("h"+(i+1)).textContent=h.toUpperCase();
+      var cols=[].slice.call(document.querySelectorAll("#sw div, #sw5 div"));
+      cols.forEach(function(d,j){ d.style.background=val("c"+((j%3)+1),["#5B35D5","#FFC93C","#2BB673"][j%3]); });
+    });
+
+    var name=val("name","(브랜드 이름)"), ident=val("identity","(아이덴티티)"), img=val("image","(이미지 느낌)");
+    var fontf=val("fontfeel","(글씨체 느낌)");
+
+    setText("p5","m5",missing([["name","1번 이름"],["identity","2번 아이덴티티"],["image","2번 이미지"],["c1n","3번 대표 색 이름"],["fontfeel","4번 글씨체 느낌"],["slogan","2번 슬로건"]]),
+      "로고 만들어줘: 브랜드 이름은 \""+name+"\"이야. 이름 아래에 슬로건 \""+val("slogan","(슬로건)")+"\"을 작은 글씨로 함께 넣어 줘. "+ident+". 느낌은 "+img+". 대표 색은 "+colorWord(1)+", 보조 색은 "+colorWord(2)+", 포인트 색은 "+colorWord(3)+"을 써 줘. 글씨체는 "+fontf+" 느낌으로, 이름 글자를 정확하게 넣고, 심플하고 깔끔한 로고로 만들어 줘.");
+
+    setText("p7","m7",missing([["name","1번 이름"],["identity","2번 아이덴티티"],["image","2번 이미지"],["c1n","3번 대표 색 이름"],["fontfeel","4번 글씨체 느낌"],["slogan","2번 슬로건"],["postermsg","7번 메인 카피"]]),
+      "포스터 만들어줘\n\n- 로고와 캐릭터는 내가 업로드한 파일 그대로 사용해 줘. 모양과 색은 바꾸지 마.\n- 브랜드 이름: "+name+"\n- 아이덴티티: "+ident+"\n- 느낌: "+img+"\n- 컬러: 대표 색은 "+colorWord(1)+", 보조 색은 "+colorWord(2)+", 포인트 색은 "+colorWord(3)+"\n- 글씨체: "+fontf+" 느낌\n\n문구\n- 메인 카피: \""+val("postermsg","(메인 카피)")+"\"\n- 슬로건: \""+val("slogan","(슬로건)")+"\"\n\n3:4 세로 포스터로 만들어 줘.");
+
+    var pers=val("charpers","(성격 키워드)"), shape=val("charshape","(모양)"), act=val("charact","");
+    setText("p6","m6",missing([["name","1번 이름"],["charpers","6번 성격"],["charshape","6번 모양"],["c1n","3번 대표 색 이름"]]),
+      "이미지 만들어줘: \""+name+"\" 브랜드의 캐릭터야. 성격은 "+pers+". 모양은 "+shape+". "+(act?act+". ":"")+"대표 색은 "+colorWord(1)+", 보조 색은 "+colorWord(2)+", 포인트 색은 "+colorWord(3)+"을 살려 줘. 귀엽고 심플한 일러스트 스타일로 만들어 줘.");
+
+    var sbchar=val("sbchar", (val("charpers")||val("charshape"))?(val("charpers")+(val("charpers")&&val("charshape")?", ":"")+val("charshape")):"(캐릭터)");
+    var sbtone=val("sbtone", val("image")?val("image")+" 느낌":"(톤앤매너)");
+    for(var i=1;i<=4;i++){
+      var need=missing([["sbplace","8번 장소"],["f"+i+"c","8번 Frame "+i+" 내용"],["f"+i+"t","8번 Frame "+i+" 자막"]]);
+      setText("pi"+i,"mf"+i,need,imagePrompt(i,name,ident,sbchar,sbtone));
+      setText("pf"+i,"mv"+i,missing([["f"+i+"m","8번 Frame "+i+" 움직임"]]),videoPrompt(i));
+    }
+
+    [].slice.call(document.querySelectorAll("section.act")).forEach(function(s){
+      var n=s.getAttribute("data-step");
+      var need=[].slice.call(s.querySelectorAll("[data-need]"));
+      var done=need.length>0 && need.every(function(el){ return (data[el.getAttribute("data-k")]||"").trim()!==""; });
+      var a=nav.querySelector('a[data-n="'+n+'"]'); if(a) a.classList.toggle("done",done);
+    });
+  }
+
+  function flash(btn){
+    var s=btn.parentNode.querySelector(".copied")||document.getElementById("copiedall");
+    if(!s) return;
+    s.hidden=false; setTimeout(function(){ s.hidden=true; },1800);
+  }
+  function copyText(text,btn){
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); if(ok) flash(btn);
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){flash(btn);},fallback);
+      }else fallback();
+    }catch(e){ fallback(); }
+  }
+  [].slice.call(document.querySelectorAll("[data-copy]")).forEach(function(b){
+    b.addEventListener("click",function(){ copyText(document.getElementById(b.getAttribute("data-copy")).textContent,b); });
+  });
+
+  document.getElementById("copyall").addEventListener("click",function(){
+    var L=[];
+    L.push("브랜드 전략 기획서");
+    L.push("이름: "+val("who_name")+" / 모둠: "+val("who_team"));
+    L.push("\n[1 이름] 개발 목적: "+val("purpose")+"\n타겟: "+val("target")+"\n후보: "+val("cands").replace(/\n/g,", ")+"\n최종 이름: "+val("name")+"\n고른 까닭: "+val("why"));
+    L.push("\n[2 아이덴티티] "+val("identity")+"\n이미지: "+val("image")+"\n슬로건: "+val("slogan"));
+    L.push("\n[3 컬러] 대표 "+colorWord(1)+" / 보조 "+colorWord(2)+" / 포인트 "+colorWord(3)+"\n까닭: "+val("cwhy"));
+    L.push("\n[4 글씨체] 느낌: "+val("fontfeel")+"\n후보: "+val("fontcands")+"\n고른 글씨체: "+val("font"));
+    L.push("\n[5 로고] 로고 AI 프롬프트: "+document.getElementById("p5").textContent);
+    L.push("\n[6 캐릭터] 캐릭터 AI 프롬프트: "+document.getElementById("p6").textContent);
+    L.push("\n[7 포스터] 메인 카피: "+val("postermsg")+"\n포스터 AI 프롬프트: "+document.getElementById("p7").textContent);
+    for(var i=1;i<=4;i++){ L.push("\n[8 Frame "+i+"] 자막: "+val("f"+i+"t")+"\n[이미지]\n"+document.getElementById("pi"+i).textContent+"\n[동영상]\n"+document.getElementById("pf"+i).textContent); }
+    copyText(L.join("\n"),document.getElementById("copyall"));
+  });
+
+  document.getElementById("reset").addEventListener("click",function(){
+    var b=this;
+    if(!b.dataset.sure){
+      b.dataset.sure="1"; b.textContent="정말 지울까요? 한 번 더 누르면 지워져요";
+      setTimeout(function(){ delete b.dataset.sure; b.textContent="처음부터 다시 쓰기"; },4000);
+      return;
+    }
+    data={}; save();
+    fields.forEach(function(el){
+      if(el.type==="checkbox") el.checked=false;
+      else if(el.tagName==="SELECT") el.selectedIndex=0;
+      else if(el.type==="color") el.value={c1:"#5B35D5",c2:"#FFC93C",c3:"#2BB673"}[el.getAttribute("data-k")];
+      else el.value="";
+    });
+    delete b.dataset.sure; b.textContent="처음부터 다시 쓰기";
+    var m=document.getElementById("resetmsg"); m.hidden=false; m.textContent="모두 지웠어요.";
+    setTimeout(function(){ m.hidden=true; },2000);
+    render();
+  });
+
+  render();
+})();
+  (function(){
+    var btn=document.getElementById("pdfbtn"), msg=document.getElementById("pdfmsg"), dl=null, busy=false;
+    try{ if(window.claude&&window.claude.use){ window.claude.use("downloads").then(function(d){ if(d){ dl=d; btn.hidden=false; } }).catch(function(){}); } }catch(e){}
+    function loadJs(src){ return new Promise(function(res,rej){ var s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+    function gv(id){ var e=document.getElementById(id); return e?(e.value||"").trim():""; }
+    function say(t){ msg.textContent=t; msg.hidden=!t; }
+    function mk(css,text){ var d=document.createElement("div"); d.style.cssText=css; if(text!=null) d.textContent=text; return d; }
+    function valueOf(el){ var c=el.querySelector("[data-k]"); return c?(c.value||"").trim():""; }
+    function build(){
+      var root=mk("position:fixed;left:-10000px;top:0;width:680px;background:#fff;color:#231B4D;font-family:var(--font);font-size:15px;line-height:1.55");
+      var blocks=[];
+      function block(){ var b=mk("padding:0 0 12px;background:#fff"); root.appendChild(b); blocks.push(b); return b; }
+      var h=block(); h.appendChild(mk("font-size:13px;font-weight:700;color:#5B35D5","마케팅 해커톤 2회차"));
+      h.appendChild(mk("font-size:30px;font-weight:700;margin:2px 0 6px","브랜드 전략 기획서"));
+      var who=[ gv("who_name"), gv("who_team") ].filter(Boolean).join("  ·  ");
+      if(who) h.appendChild(mk("font-size:16px;color:#6B6590",who));
+      [].forEach.call(document.querySelectorAll("section.act"),function(sec){
+        var t=sec.querySelector("h2"), n=t.querySelector(".n");
+        var title=(n?n.textContent+". ":"")+t.textContent.replace(n?n.textContent:"","").trim();
+        var cur=block(); cur.style.paddingTop="14px";
+        cur.appendChild(mk("font-size:22px;font-weight:700;color:#5B35D5;border-bottom:2px solid #DCD4F5;padding-bottom:4px;margin-bottom:8px",title));
+        var first=true;
+        function nb(){ if(first){ first=false; return cur; } return block(); }
+        [].forEach.call(sec.querySelectorAll(".scene h3, .colorbox, label.f, .checks"),function(el){
+          if(el.closest(".prompt")) return;
+          if(el.matches(".scene h3")){ var b=nb(); b.appendChild(mk("font-size:17px;font-weight:700;margin-top:6px",el.textContent.trim())); return; }
+          if(el.matches(".colorbox")){
+            var role=el.querySelector(".role").textContent, hex=el.querySelector('input[type=color]').value, nm=(el.querySelector('input[type=text]').value||"").trim();
+            var b2=nb(); var r=mk("display:flex;align-items:center;gap:10px"); var sw=mk("width:22px;height:22px;border-radius:6px;border:1px solid #DCD4F5;background:"+hex);
+            r.appendChild(sw); r.appendChild(mk("font-size:15px",role+": "+(nm?nm+" ":"")+hex.toUpperCase())); b2.appendChild(r); return;
+          }
+          if(el.matches(".checks")){
+            var b3=nb(); b3.appendChild(mk("font-weight:700;color:#5B35D5;margin:4px 0","포스터에 담았나요?"));
+            [].forEach.call(el.querySelectorAll("label"),function(l){ var ck=l.querySelector("input").checked; b3.appendChild(mk("font-size:15px",(ck?"☑ ":"☐ ")+l.textContent.trim())); }); return;
+          }
+          var b4=nb(); var lab=el.querySelector(":scope>span"); b4.appendChild(mk("font-weight:700;color:#5B35D5;font-size:14px",lab?lab.textContent:""));
+          var v=valueOf(el); var vb=mk("white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:16px;border-bottom:1px solid #EDE7FF;padding-bottom:4px;min-height:22px",v||" "); b4.appendChild(vb);
+        });
+      });
+      document.body.appendChild(root);
+      return {root:root,blocks:blocks};
+    }
+    btn.addEventListener("click",function(){
+      if(busy||!dl) return; busy=true; btn.disabled=true; say("PDF를 만드는 중이에요…");
+      var built=null;
+      Promise.resolve()
+        .then(function(){ return window.html2canvas?0:loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"); })
+        .then(function(){ return window.jspdf?0:loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"); })
+        .then(function(){ return document.fonts&&document.fonts.ready; })
+        .then(function(){
+          built=build();
+          var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+          var L=15, T=15, W=180, PH=297, BOT=15, y=T, mmPerPx=W/680, chain=Promise.resolve();
+          built.blocks.forEach(function(b){
+            chain=chain.then(function(){ return window.html2canvas(b,{scale:2,backgroundColor:"#ffffff",useCORS:false}); }).then(function(cv){
+              var hmm=cv.height/2*mmPerPx, avail=PH-BOT-T;
+              if(y+hmm>PH-BOT && y>T){ pdf.addPage(); y=T; }
+              if(hmm<=avail){ pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",L,y,W,hmm); y+=hmm; }
+              else{
+                var sliceH=Math.floor(avail/mmPerPx*2), off=0;
+                while(off<cv.height){
+                  var hh=Math.min(sliceH,cv.height-off), c2=document.createElement("canvas"); c2.width=cv.width; c2.height=hh;
+                  c2.getContext("2d").drawImage(cv,0,off,cv.width,hh,0,0,cv.width,hh);
+                  pdf.addImage(c2.toDataURL("image/jpeg",0.92),"JPEG",L,y,W,hh/2*mmPerPx); off+=hh;
+                  if(off<cv.height){ pdf.addPage(); y=T; } else { y+=hh/2*mmPerPx; }
+                }
+              }
+            });
+          });
+          return chain.then(function(){ return pdf.output("blob"); });
+        })
+        .then(function(blob){
+          var nm=(gv("who_name")||"내");
+          return dl.save({filename:"브랜드 전략 기획서 "+nm+".pdf",data:blob});
+        })
+        .then(function(){ say("PDF를 저장했어요."); })
+        .catch(function(e){ say(e&&e.code==="declined"?"저장을 취소했어요.":"PDF를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요."); })
+        .then(function(){ if(built&&built.root.parentNode) built.root.parentNode.removeChild(built.root); busy=false; btn.disabled=false; });
+    });
+  })();
+</script>
+</body>
+</html>
